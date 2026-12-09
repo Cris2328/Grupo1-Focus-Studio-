@@ -11,5 +11,7 @@ public interface ReservacionRepository
 
     List<Reservacion> findByFechaAndEstadoNot(
             LocalDate fecha, String estado);
+    boolean existsByServicio_Id(Long servicioId);
+
     Optional<Reservacion> findByCodigo(String codigo);
 }

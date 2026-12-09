@@ -7,6 +7,7 @@ import com.focusstudio.repository.BloqueoHorarioRepository;
 import com.focusstudio.repository.HorarioDisponibleRepository;
 import com.focusstudio.repository.ReservacionRepository;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -66,12 +67,9 @@ public class DisponibilidadService {
                 continue;
             }
 
-            for (LocalTime candidato = inicio;
-                    !candidato.plusMinutes(duracionMinutos)
-                            .isAfter(fin);
-                    candidato = candidato.plusMinutes(30)) {
-
-                final LocalTime horaEvaluada = candidato;
+            long minutosDelHorario = Duration.between(inicio, fin).toMinutes();
+            for (long minutos = 0; minutos + duracionMinutos <= minutosDelHorario; minutos += 30) {
+                LocalTime horaEvaluada = inicio.plusMinutes(minutos);
 
                 LocalTime finCandidato =
                         horaEvaluada.plusMinutes(duracionMinutos);

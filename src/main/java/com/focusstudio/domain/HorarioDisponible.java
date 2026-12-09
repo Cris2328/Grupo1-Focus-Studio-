@@ -24,6 +24,9 @@ public class HorarioDisponible {
     @Column(nullable = false)
     private boolean activo = true;
 
+    @Column(length = 250)
+    private String observacion;
+
     public HorarioDisponible() {
     }
 
@@ -53,6 +56,14 @@ public class HorarioDisponible {
 
     public void setHoraFin(LocalTime horaFin) {
         this.horaFin = horaFin;
+    }
+
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
     }
 
     public boolean isActivo() {
