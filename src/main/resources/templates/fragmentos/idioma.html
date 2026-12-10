@@ -1,17 +1,58 @@
+
 <!DOCTYPE html>
 <html lang="es-CR" xmlns:th="http://www.thymeleaf.org">
 <body>
 <div th:fragment="selector" class="bg-light border-bottom">
+
     <nav class="container d-flex justify-content-end align-items-center gap-2 py-2"
          th:attr="aria-label=#{language.label}">
-        <a class="btn btn-sm btn-outline-dark" data-focus-lang="es-CR" href="?lang=es-CR"
+
+        <a class="btn btn-sm btn-outline-dark"
+           data-focus-lang="es-CR" href="?lang=es-CR"
            lang="es-CR" hreflang="es-CR"
            th:classappend="${#locale.language == 'es'} ? ' active' : ''"
-           th:attr="aria-current=${#locale.language == 'es'} ? 'true' : null">Español</a>
-        <a class="btn btn-sm btn-outline-dark" data-focus-lang="en" href="?lang=en"
+           th:attr="aria-current=${#locale.language == 'es'} ? 'true' : null">
+            Español
+        </a>
+
+        <a class="btn btn-sm btn-outline-dark"
+           data-focus-lang="en" href="?lang=en"
            lang="en" hreflang="en"
            th:classappend="${#locale.language == 'en'} ? ' active' : ''"
-           th:attr="aria-current=${#locale.language == 'en'} ? 'true' : null">English</a>
+           th:attr="aria-current=${#locale.language == 'en'} ? 'true' : null">
+            English
+        </a>
+
+        <!-- Carrito de servicios -->
+        <a th:href="@{/carrito}"
+           th:title="#{cart.title}"
+           th:attr="aria-label=#{cart.title}"
+           class="btn position-relative ms-3"
+           style="color: #392f30;">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="27" height="27"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+
+            </svg>
+
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                  style="background-color: #795b5b;"
+                  th:text="${session.carritoIds == null ? 0 : #sets.size(session.carritoIds)}">
+                0
+            </span>
+
+        </a>
+
     </nav>
     <script defer th:src="@{/js/idioma.js}"></script>
 </div>
