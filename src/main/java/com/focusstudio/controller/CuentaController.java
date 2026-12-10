@@ -38,10 +38,10 @@ public class CuentaController {
         }
         if ("COMPLETADA".equalsIgnoreCase(reserva.getEstado())
                 || "CANCELADA".equalsIgnoreCase(reserva.getEstado())) {
-            flash.addFlashAttribute("error", "Esta reservación no se puede cancelar.");
+            flash.addFlashAttribute("error", "booking.cancel.unavailable");
         } else {
             reserva.setEstado("CANCELADA");
-            flash.addFlashAttribute("ok", "La reservación fue cancelada.");
+            flash.addFlashAttribute("ok", "booking.cancel.success");
         }
         return "redirect:/mi-cuenta/reservaciones";
     }

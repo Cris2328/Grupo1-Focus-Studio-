@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es-CR" th:lang="${#locale.toLanguageTag()}" xmlns:th="http://www.thymeleaf.org">
 
 <body>
     <nav th:fragment="menuPrincipal"
          class="navbar navbar-dark py-3"
          style="background-color: #392f30;"
-         aria-label="Navegación principal">
+         aria-label="Navegación principal" th:attr="aria-label=#{nav.public}">
 
         <div class="container gap-3">
             <a class="navbar-brand" th:href="@{/}">
@@ -14,25 +14,25 @@
 
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-outline-light" th:href="@{/portafolio}">
-                    Portafolio
+                    <th:block th:text="#{ui.portfolio}">Portafolio</th:block>
                 </a>
                 <a class="btn btn-outline-light" th:href="@{/servicios}">
-                    Servicios
+                    <th:block th:text="#{ui.services}">Servicios</th:block>
                 </a>
                 <a class="btn btn-outline-light" th:href="@{/disponibilidad}">
-                    Disponibilidad
+                    <th:block th:text="#{ui.availability}">Disponibilidad</th:block>
                 </a>
                 <a class="btn btn-outline-light" th:href="@{/registro}">
-                    Registrarme
+                    <th:block th:text="#{ui.sign.up.2}">Registrarme</th:block>
                 </a>
                 <a class="btn btn-outline-light" th:href="@{/login}">
-                    Iniciar sesión
+                    <th:block th:text="#{ui.sign.in}">Iniciar sesión</th:block>
                 </a>
                 <a class="btn btn-outline-light" th:href="@{/mi-cuenta/reservaciones}">
-                    Mis reservaciones
+                    <th:block th:text="#{ui.my.bookings}">Mis reservaciones</th:block>
                 </a>
                 <a class="btn btn-outline-light" th:href="@{/admin}">
-                    Administración
+                    <th:block th:text="#{ui.administration}">Administración</th:block>
                 </a>
             </div>
         </div>

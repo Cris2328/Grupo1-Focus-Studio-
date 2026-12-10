@@ -49,17 +49,17 @@ public class ReservacionService {
                 || clienteCorreo == null || clienteCorreo.isBlank()) {
 
             throw new IllegalArgumentException(
-                    "Todos los campos son obligatorios.");
+                    "booking.required");
         }
 
         if (ubicacion.trim().length() > 255) {
             throw new IllegalArgumentException(
-                    "La ubicación no puede superar 255 caracteres.");
+                    "booking.location.max");
         }
         if (clienteNombre.trim().length() > 120
                 || clienteCorreo.trim().length() > 180
                 || !clienteCorreo.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
-            throw new IllegalArgumentException("Revisá el nombre y el correo electrónico del cliente.");
+            throw new IllegalArgumentException("booking.customer.invalid");
         }
 
         // Bloquear la agenda durante la reservación
@@ -79,13 +79,13 @@ public class ReservacionService {
                 .filter(Servicio::isActivo)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "El servicio seleccionado no está disponible."));
+                                "booking.service.unavailable"));
 
         if (servicio.getDuracionMinutos() == null
                 || servicio.getDuracionMinutos() <= 0) {
 
             throw new IllegalArgumentException(
-                    "El servicio tiene una duración inválida.");
+                    "booking.service.duration");
         }
 
         // Comprobar nuevamente la disponibilidad
@@ -96,7 +96,7 @@ public class ReservacionService {
 
         if (!disponible) {
             throw new IllegalArgumentException(
-                    "El horario ya no está disponible. Elegí otro.");
+                    "booking.time.unavailable");
         }
 
         // Crear la reservación

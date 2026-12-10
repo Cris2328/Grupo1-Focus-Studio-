@@ -65,8 +65,7 @@ public ReservacionController(
         if (!horarioDisponible) {
             model.addAttribute(
                     "error",
-                    "El horario seleccionado ya no está disponible. "
-                    + "Por favor, elegí otro.");
+                    "booking.time.unavailable");
 
             model.addAttribute(
                     "servicios",

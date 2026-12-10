@@ -160,8 +160,7 @@ public class AshellAdminController {
                                 .equals(formulario.getInicio().toLocalDate())))
             errores.rejectValue(
                     "fin",
-                    "invalido",
-                    "La hora final debe ser posterior al inicio y del mismo día");
+                    "schedule.end.invalid");
         if (!errores.hasErrors()
                 && disponibilidades.findAll().stream()
                         .anyMatch(
@@ -180,7 +179,7 @@ public class AshellAdminController {
                                                         .getFin()
                                                         .toLocalTime()
                                                         .isAfter(horario.getHoraInicio())))
-            errores.reject("solapamiento", "El horario se superpone con otro espacio registrado");
+            errores.reject("schedule.overlap");
         if (errores.hasErrors()) {
             modelo.addAttribute("id", id);
             return "admin/disponibilidad-form";
@@ -293,13 +292,13 @@ public class AshellAdminController {
             BindingResult errores,
             Model modelo) {
         if (!errores.hasErrors() && !formulario.getImagenUrl().matches("(?i)^https?://.+"))
-            errores.rejectValue("imagenUrl", "invalida", "Utilice una URL http o https");
+            errores.rejectValue("imagenUrl", "photo.url.invalid");
         var categoria =
                 formulario.getCategoriaId() == null
                         ? null
                         : categorias.findById(formulario.getCategoriaId()).orElse(null);
         if (formulario.getCategoriaId() != null && categoria == null)
-            errores.rejectValue("categoriaId", "invalida", "Seleccione una categoría existente");
+            errores.rejectValue("categoriaId", "photo.category.invalid");
         if (errores.hasErrors()) {
             modelo.addAttribute("id", id);
             modelo.addAttribute("categorias", categorias.findAll());

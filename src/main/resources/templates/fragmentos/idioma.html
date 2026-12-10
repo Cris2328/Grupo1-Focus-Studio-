@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es-CR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="selector" class="bg-light border-bottom">
+    <nav class="container d-flex justify-content-end align-items-center gap-2 py-2"
+         th:attr="aria-label=#{language.label}">
+        <a class="btn btn-sm btn-outline-dark" data-focus-lang="es-CR" href="?lang=es-CR"
+           lang="es-CR" hreflang="es-CR"
+           th:classappend="${#locale.language == 'es'} ? ' active' : ''"
+           th:attr="aria-current=${#locale.language == 'es'} ? 'true' : null">Español</a>
+        <a class="btn btn-sm btn-outline-dark" data-focus-lang="en" href="?lang=en"
+           lang="en" hreflang="en"
+           th:classappend="${#locale.language == 'en'} ? ' active' : ''"
+           th:attr="aria-current=${#locale.language == 'en'} ? 'true' : null">English</a>
+    </nav>
+    <script defer th:src="@{/js/idioma.js}"></script>
+</div>
+</body>
+</html>

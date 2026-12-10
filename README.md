@@ -1,5 +1,22 @@
 # 📸 Grupo 1 — Focus Studio
 
+## Ejecutar en NetBeans con MySQL
+
+1. Descomprimí el proyecto. En NetBeans, seleccioná **File → Open Project** y abrí la carpeta que contiene el archivo **pom.xml**. Configurá Java 21.
+2. Iniciá MySQL y reutilizá la base **focus_studio** que ya importaste en Workbench. El proyecto conecta por defecto a localhost:3306 con el usuario root. Si tu servidor o usuario difieren, configurá DB_URL y DB_USER.
+3. Configurá **DB_PASSWORD** con tu contraseña de MySQL y reiniciá NetBeans para que la lea. Para entrar al panel configurá también **ADMIN_PASSWORD**. El usuario administrativo predeterminado es **admin** y podés cambiarlo con ADMIN_USER.
+4. Ejecutá el proyecto con **F6** o con el objetivo Maven **spring-boot:run**. Abrí [Focus Studio](http://localhost:8081).
+5. Para probar una reserva, usá una fecha futura con horarios activos. La base entregada ya contiene la fila 1 de fs_control_reservacion. Si esa fila falta en tu instancia, podés ejecutar database/configuracion_reservaciones.sql.
+
+El respaldo de Workbench tiene sentencias DROP TABLE. Como la base ya está importada, no lo vuelvas a ejecutar para instalar esta versión. La configuración existente de Hibernate, ddl-auto=update, puede añadir las columnas cliente_nombre, cliente_correo y observacion que usa el proyecto actualizado. Los registros anteriores conservan sus valores.
+
+## Probar la internacionalización
+
+- La interfaz empieza en español de Costa Rica. Usá **English** o **Español** en la parte superior. La preferencia se guarda en el navegador.
+- Probá el inicio, los servicios, la disponibilidad, el registro, la confirmación y las pantallas administrativas. En una reserva abierta, el cambio de idioma mantiene el servicio, la fecha y la hora de la URL.
+- Los nombres y descripciones guardados por el estudio se muestran tal como están en MySQL. Las etiquetas de la interfaz, los estados y los mensajes de la aplicación se resuelven desde messages.properties y messages_en.properties. Los importes conservan la moneda del catálogo.
+
+
 El proyecto es desarrollado por los siguientes integrantes: 
 
 Nicole Gómez Sánchez,
