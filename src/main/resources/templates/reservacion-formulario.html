@@ -89,6 +89,21 @@
                                readonly>
                     </div>
 
+                    <div class="mb-3">
+                        <label for="clienteNombre" class="form-label fw-semibold">Nombre del cliente *</label>
+                        <input type="text" id="clienteNombre" name="clienteNombre"
+                               class="form-control" maxlength="120" required
+                               th:value="${clienteNombre}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="clienteCorreo" class="form-label fw-semibold">Correo electrónico *</label>
+                        <input type="email" id="clienteCorreo" name="clienteCorreo"
+                               class="form-control" maxlength="180" required
+                               th:value="${clienteCorreo}">
+                        <div class="form-text">Usá el mismo correo con el que te registrás o iniciás sesión para consultar y cancelar tus reservaciones.</div>
+                    </div>
+
                     <div class="mb-4">
                         <label for="ubicacion"
                                class="form-label fw-semibold">

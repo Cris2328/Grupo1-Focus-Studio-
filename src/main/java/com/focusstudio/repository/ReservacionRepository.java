@@ -14,4 +14,7 @@ public interface ReservacionRepository
     boolean existsByServicio_Id(Long servicioId);
 
     Optional<Reservacion> findByCodigo(String codigo);
+
+    List<Reservacion> findByClienteCorreoIgnoreCaseOrderByFechaDescHoraInicioDesc(String correo);
+    long countByEstado(String estado);
 }

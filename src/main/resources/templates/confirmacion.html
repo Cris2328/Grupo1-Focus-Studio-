@@ -95,6 +95,16 @@
         </p>
 
         <p>
+            <b>Cliente:</b>
+            <span th:text="${reserva.clienteNombre}"></span>
+        </p>
+
+        <p>
+            <b>Correo:</b>
+            <span th:text="${reserva.clienteCorreo}"></span>
+        </p>
+
+        <p>
             <b>Ubicación:</b>
             <span th:text="${reserva.ubicacion}"></span>
         </p>
@@ -107,6 +117,7 @@
     </div>
 
     <div class="mt-4">
+        <a href="/login" class="btn btn-outline-dark me-2">Iniciar sesión para gestionar mis reservaciones</a>
         <a href="/disponibilidad"
            class="btn btn-primary">
             Consultar otros horarios

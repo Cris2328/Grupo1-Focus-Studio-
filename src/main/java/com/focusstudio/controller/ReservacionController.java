@@ -92,6 +92,8 @@ public String guardarReservacion(
         @DateTimeFormat(pattern = "HH:mm")
         LocalTime hora,
         @RequestParam String ubicacion,
+        @RequestParam String clienteNombre,
+        @RequestParam String clienteCorreo,
         RedirectAttributes redirectAttributes) {
 
     try {
@@ -101,7 +103,9 @@ public String guardarReservacion(
                         servicioId,
                         fecha,
                         hora,
-                        ubicacion);
+                        ubicacion,
+                        clienteNombre,
+                        clienteCorreo);
 
         return "redirect:/reservaciones/confirmacion/"
                 + reservacion.getCodigo();
@@ -119,6 +123,8 @@ public String guardarReservacion(
 
         redirectAttributes.addAttribute(
                 "hora", hora);
+        redirectAttributes.addFlashAttribute("clienteNombre", clienteNombre);
+        redirectAttributes.addFlashAttribute("clienteCorreo", clienteCorreo);
 
         return "redirect:/reservaciones/nueva";
     }
