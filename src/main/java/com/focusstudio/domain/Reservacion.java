@@ -28,6 +28,14 @@ public class Reservacion {
     @Column(nullable = false, length = 255)
     private String ubicacion;
 
+    // Datos de contacto para identificar al cliente propietario de la reserva.
+    // Nullable para conservar reservaciones antiguas ya registradas.
+    @Column(name = "cliente_nombre", length = 120)
+    private String clienteNombre;
+
+    @Column(name = "cliente_correo", length = 180)
+    private String clienteCorreo;
+
     @Column(nullable = false, unique = true)
     private String codigo;
 
@@ -80,6 +88,12 @@ public class Reservacion {
     public void setUbicacion(String ubicacion) {
         this.ubicacion = ubicacion;
     }
+
+    public String getClienteNombre() { return clienteNombre; }
+    public void setClienteNombre(String clienteNombre) { this.clienteNombre = clienteNombre; }
+
+    public String getClienteCorreo() { return clienteCorreo; }
+    public void setClienteCorreo(String clienteCorreo) { this.clienteCorreo = clienteCorreo; }
 
     public String getCodigo() {
         return codigo;

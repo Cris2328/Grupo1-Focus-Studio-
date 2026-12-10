@@ -38,12 +38,15 @@ public class ReservacionService {
             Long servicioId,
             LocalDate fecha,
             LocalTime hora,
-            String ubicacion) {
+            String ubicacion,
+            String clienteNombre,
+            String clienteCorreo) {
 
         // Validar campos obligatorios
         if (servicioId == null || fecha == null
                 || hora == null || ubicacion == null
-                || ubicacion.isBlank()) {
+                || ubicacion.isBlank() || clienteNombre == null || clienteNombre.isBlank()
+                || clienteCorreo == null || clienteCorreo.isBlank()) {
 
             throw new IllegalArgumentException(
                     "Todos los campos son obligatorios.");
@@ -52,6 +55,11 @@ public class ReservacionService {
         if (ubicacion.trim().length() > 255) {
             throw new IllegalArgumentException(
                     "La ubicación no puede superar 255 caracteres.");
+        }
+        if (clienteNombre.trim().length() > 120
+                || clienteCorreo.trim().length() > 180
+                || !clienteCorreo.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            throw new IllegalArgumentException("Revisá el nombre y el correo electrónico del cliente.");
         }
 
         // Bloquear la agenda durante la reservación
@@ -100,6 +108,8 @@ public class ReservacionService {
         reservacion.setDuracionMinutos(
                 servicio.getDuracionMinutos());
         reservacion.setUbicacion(ubicacion.trim());
+        reservacion.setClienteNombre(clienteNombre.trim());
+        reservacion.setClienteCorreo(clienteCorreo.trim().toLowerCase(java.util.Locale.ROOT));
 
         reservacion.setCodigo(
                 "FS-" + UUID.randomUUID().toString()

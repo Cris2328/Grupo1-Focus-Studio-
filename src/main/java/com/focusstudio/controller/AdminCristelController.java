@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
  private final UsuarioService usuarios;private final CategoriaService categorias;private final ResumenService resumen;
  public AdminCristelController(UsuarioService u,CategoriaService c,ResumenService r){usuarios=u;categorias=c;resumen=r;}
  @GetMapping public String panel(Model m){m.addAttribute("resumen",resumen);return "admin/resumen";}
- @GetMapping("/usuarios") public String usuarios(Model m){m.addAttribute("usuarios",usuarios.todos());return "admin/usuarios";}
+ @GetMapping({"/usuarios", "/clientes"}) public String usuarios(Model m){m.addAttribute("usuarios",usuarios.todos());return "admin/usuarios";}
  @PostMapping("/usuarios/{id}/estado") public String estadoUsuario(@PathVariable Long id,@RequestParam boolean activo){usuarios.cambiarEstado(id,activo);return "redirect:/admin/usuarios";}
  @GetMapping("/categorias") public String categorias(Model m){m.addAttribute("categorias",categorias.todas());return "admin/categorias";}
  @GetMapping("/categorias/nueva") public String nueva(Model m){m.addAttribute("form",new CategoriaForm());m.addAttribute("id",null);return "admin/categoria-form";}

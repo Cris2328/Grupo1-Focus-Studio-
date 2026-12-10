@@ -202,3 +202,22 @@ El cliente consulta los servicios fotográficos, selecciona una fecha y un horar
 Antes de guardar la reservación, el sistema verifica nuevamente la disponibilidad para evitar conflictos con horarios bloqueados o reservaciones existentes.
 
 Una vez registrada correctamente, el sistema genera un código de confirmación y muestra los detalles de la sesión reservada.
+
+
+## Integración HU-11 a HU-15
+
+Se incorporaron las siguientes funcionalidades sobre la estructura existente:
+
+- **HU-11:** actualización del estado de las reservaciones desde Administración.
+- **HU-12:** inicio de sesión con las cuentas registradas en `fs_usuario` y acceso administrativo separado.
+- **HU-13:** consulta y cancelación de las reservaciones propias desde "Mis reservaciones". La reservación guarda nombre y correo de contacto.
+- **HU-14:** se conserva el CRUD de servicios que ya existía en el panel administrativo.
+- **HU-15:** se conserva la consulta de cuentas de clientes registradas en el sistema.
+
+### Configuración después de integrar
+
+Configurar `DB_PASSWORD` con la contraseña local de MySQL y `ADMIN_PASSWORD` con la contraseña que se utilizará para el administrador. También se pueden colocar esos valores directamente en `application.properties` en el equipo local, sin subir credenciales al repositorio.
+
+La actualización de JPA agrega las columnas `cliente_nombre` y `cliente_correo` a `fs_reservacion`. Las reservaciones antiguas se conservan; las que ya existían no tendrán datos de contacto asociados y no aparecerán en la cuenta de un cliente.
+
+Las cuentas creadas mediante Registro pueden iniciar sesión con su correo y contraseña. Para administrar el sistema se utiliza el usuario configurado en `focus.admin.user` y la contraseña de `focus.admin.password`.
