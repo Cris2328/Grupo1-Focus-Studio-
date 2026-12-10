@@ -73,6 +73,10 @@
                         </p>
 
                         <div class="mt-auto pt-3">
+                            <form method="post" th:action="@{/carrito/agregar}" class="mb-2">
+                                <input type="hidden" name="id" th:value="${servicio.id}">
+                                <button class="btn btn-outline-dark w-100" th:text="#{cart.add}">Agregar al carrito</button>
+                            </form>
                             <a class="btn btn-dark"
                                th:href="@{/disponibilidad(servicioId=${servicio.id})}">
                                 <th:block th:text="#{ui.check.availability.2}">Ver disponibilidad</th:block>
