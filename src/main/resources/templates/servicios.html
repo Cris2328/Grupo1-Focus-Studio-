@@ -12,20 +12,7 @@
 
 <body class="bg-light">
 
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container gap-2">
-            <a class="navbar-brand" th:href="@{/}">📸 Focus Studio</a>
-
-            <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-outline-light" th:href="@{/portafolio}">
-                    Portafolio
-                </a>
-                <a class="btn btn-outline-light" th:href="@{/}">
-                    Inicio
-                </a>
-            </div>
-        </div>
-    </nav>
+<nav th:replace="~{fragmentos/encabezado :: menuPrincipal}"></nav>
 
     <main class="container pb-5">
 

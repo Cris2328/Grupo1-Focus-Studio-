@@ -31,8 +31,11 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-dark barra-estudio py-3"
-         aria-label="Navegación principal">
+<nav xmlns:th="http://www.thymeleaf.org"
+     th:fragment="menuPrincipal"
+     class="navbar navbar-dark py-3"
+     style="background-color: #392f30;"
+     aria-label="Navegación principal">
         <div class="container gap-3">
             <a class="navbar-brand" th:href="@{/}">📸 Focus Studio</a>
 

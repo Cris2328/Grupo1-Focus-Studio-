@@ -1,1 +1,87 @@
-<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registro | Focus Studio</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><style>body{background:#faf7f4} .navbar{background:#3c3334!important} .card{border:1px solid #eadfdb} .btn-primary{background:#75585a;border-color:#75585a}</style></head><body><nav class="navbar navbar-dark p-3"><div class="container"><a class="navbar-brand" href="/">📸 Focus Studio</a><div><a class="btn btn-outline-light btn-sm me-2" href="/registro">Registro</a><a class="btn btn-outline-light btn-sm" href="/admin">Administración</a></div></div></nav><main class="container py-5"><h1>HU-07 · Registro de usuarios</h1><div th:if="${param.ok}" class="alert alert-success">Cuenta registrada correctamente.</div><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div><form th:action="@{/registro}" th:object="${form}" method="post" class="card p-4" style="max-width:600px"><label>Nombre<input class="form-control" th:field="*{nombre}" required maxlength="120"></label><div class="text-danger" th:errors="*{nombre}"></div><label class="mt-3">Correo<input class="form-control" type="email" th:field="*{correo}" required></label><div class="text-danger" th:errors="*{correo}"></div><label class="mt-3">Contraseña (mínimo 8 caracteres)<input class="form-control" type="password" th:field="*{password}" minlength="8" required></label><div class="text-danger" th:errors="*{password}"></div><button class="btn btn-primary mt-4">Registrarme</button></form></main></body></html>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creá tu cuenta | Focus Studio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #faf7f5;
+        }
+
+        .tarjeta-registro {
+            max-width: 480px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav th:replace="~{fragmentos/encabezado :: menuPrincipal}"></nav>
+
+    <main class="container py-5">
+        <section class="card tarjeta-registro mx-auto border-0 rounded-4 shadow-sm"
+                 aria-labelledby="titulo-registro">
+            <div class="card-body p-4 p-md-5">
+                <h1 id="titulo-registro" class="h2 fw-bold mb-4">
+                    Creá tu cuenta
+                </h1>
+
+                <div class="alert alert-success" role="status"
+                     th:if="${param.ok}">
+                    Cuenta registrada correctamente.
+                </div>
+
+                <div class="alert alert-danger" role="alert"
+                     th:if="${error}" th:text="${error}">
+                </div>
+
+                <form th:action="@{/registro}" th:object="${form}" method="post">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input id="nombre" type="text" class="form-control"
+                               th:field="*{nombre}" autocomplete="name"
+                               maxlength="120" required
+                               th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label">Correo electrónico</label>
+                        <input id="correo" type="email" class="form-control"
+                               th:field="*{correo}" autocomplete="email"
+                               required th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{correo}"></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input id="password" type="password" class="form-control"
+                               th:field="*{password}" autocomplete="new-password"
+                               minlength="8" required th:errorclass="is-invalid"
+                               aria-describedby="ayuda-password">
+                        <div class="invalid-feedback" th:errors="*{password}"></div>
+                        <div id="ayuda-password" class="form-text">
+                            Mínimo 8 caracteres.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100">
+                        Registrarme
+                    </button>
+                </form>
+
+                <p class="text-center mt-4 mb-0">
+                    ¿Ya tenés una cuenta?
+                    <a class="link-dark" th:href="@{/login}">Iniciá sesión</a>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
