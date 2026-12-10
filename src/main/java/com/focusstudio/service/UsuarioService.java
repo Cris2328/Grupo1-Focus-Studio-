@@ -9,7 +9,7 @@ import java.util.List;
 @Service public class UsuarioService {
  private final UsuarioRepository repo; private final PasswordEncoder encoder;
  public UsuarioService(UsuarioRepository repo,PasswordEncoder encoder){this.repo=repo;this.encoder=encoder;}
- @Transactional public void registrar(RegistroForm f){String correo=f.getCorreo().trim().toLowerCase();if(repo.existsByCorreoIgnoreCase(correo))throw new IllegalArgumentException("Este correo ya está registrado");Usuario u=new Usuario();u.setNombre(f.getNombre().trim());u.setCorreo(correo);u.setPasswordHash(encoder.encode(f.getPassword()));repo.save(u);}
+ @Transactional public void registrar(RegistroForm f){String correo=f.getCorreo().trim().toLowerCase();if(repo.existsByCorreoIgnoreCase(correo))throw new IllegalArgumentException("account.email.exists");Usuario u=new Usuario();u.setNombre(f.getNombre().trim());u.setCorreo(correo);u.setPasswordHash(encoder.encode(f.getPassword()));repo.save(u);}
  public List<Usuario> todos(){return repo.findAll();}
  @Transactional public void cambiarEstado(Long id,boolean activo){Usuario u=repo.findById(id).orElseThrow(()->new IllegalArgumentException("Usuario no encontrado"));u.setActivo(activo);}
 }
