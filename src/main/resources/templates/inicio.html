@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -13,33 +12,44 @@
 
     <nav class="navbar navbar-dark py-4"
          style="background-color: #392f30;">
-        <div class="container">
+        <div class="container gap-3">
             <a class="navbar-brand" th:href="@{/}">
                 📸 Focus Studio
             </a>
 
-            <div>
-                <a class="btn btn-outline-light me-2"
-                   th:href="@{/registro}">
-                    Registro
-                </a>
-
+            <div class="d-flex flex-wrap align-items-center gap-2">
                 <a class="btn btn-outline-light"
-                   th:href="@{/admin}">
-                    Administración
-                </a>
+                   th:href="@{/portafolio}">Portafolio</a>
+                <a class="btn btn-outline-light"
+                   th:href="@{/servicios}">Servicios</a>
+                <a class="btn btn-outline-light"
+                   th:href="@{/disponibilidad}">Disponibilidad</a>
+                <a class="btn btn-outline-light"
+                   th:href="@{/registro}">Registrarme</a>
+                <a class="btn btn-outline-light"
+                   th:href="@{/admin}">Administración</a>
             </div>
         </div>
     </nav>
 
     <main class="container py-5">
-        <h1 class="display-5 fw-semibold">Focus Studio</h1>
+        <section class="rounded-4 bg-white shadow-sm p-4 p-md-5">
+            <h1 class="display-4 fw-bold">Focus Studio</h1>
 
-        <div class="mt-4">
-            <a th:href="@{/registro}">Registrarme</a>
-            <span class="mx-2">·</span>
-            <a th:href="@{/admin}">Panel administrativo</a>
-        </div>
+            <p class="lead mb-4">
+                Explorá nuestras sesiones fotográficas, compará los paquetes
+                y encontrá una fecha para reservar.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-dark btn-lg" th:href="@{/disponibilidad}">
+                    Ver disponibilidad
+                </a>
+                <a class="btn btn-outline-dark btn-lg" th:href="@{/servicios}">
+                    Explorar servicios
+                </a>
+            </div>
+        </section>
     </main>
 
 </body>
